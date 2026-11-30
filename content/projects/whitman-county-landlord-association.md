@@ -25,10 +25,10 @@ deliverables: ["Mood board", "Style guide", "High-fidelity Figma prototype (7 pa
 # ── Images (files go in /images/whitman-county-landlord-association/) ──
 cover:
   src: "/images/whitman-county-landlord-association/cover.png"
-  alt: "Redesigned WCLA homepage in deep brown, sand and terracotta, with a sign-up prompt, latest news and a mini calendar."
+  alt: "Redesigned WCLA homepage in deep brown and sand, with the headline \"Education, advocacy, and support for Whitman County landlords,\" shown on a red patterned background."
 thumbnail:
   src: "/images/whitman-county-landlord-association/cover.png"
-  alt: "WCLA homepage redesign shown on a laptop screen."
+  alt: "WCLA homepage redesign on a red patterned background."
 
 # ── Links ───────────────────────────────────────────────
 links:
