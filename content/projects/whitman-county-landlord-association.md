@@ -4,7 +4,7 @@ title: "Whitman County Landlord Association"
 slug: "whitman-county-landlord-association"
 summary: "A semester-long redesign for a county nonprofit: nine flat pages became five clear paths for landlords, tenants and members."
 hook: "Click “Current Issues” on the old site and you land on an empty page."
-order: 2
+order: 1
 featured: true
 card: "Website redesign · UI/UX case study"        # Small label under the title on the Work grid
 status: draft
@@ -25,10 +25,10 @@ deliverables: ["Mood board", "Style guide", "High-fidelity Figma prototype (7 pa
 # ── Images (files go in /images/whitman-county-landlord-association/) ──
 cover:
   src: "/images/whitman-county-landlord-association/cover.png"
-  alt: "Redesigned WCLA homepage in deep brown, sand and terracotta, with a sign-up prompt, latest news and a mini calendar."
+  alt: "Redesigned WCLA homepage in deep brown and sand, with the headline \"Education, advocacy, and support for Whitman County landlords,\" shown on a red patterned background."
 thumbnail:
   src: "/images/whitman-county-landlord-association/cover.png"
-  alt: "WCLA homepage redesign shown on a laptop screen."
+  alt: "WCLA homepage redesign on a red patterned background."
 
 # ── Links ───────────────────────────────────────────────
 links:
