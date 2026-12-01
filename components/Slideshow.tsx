@@ -33,10 +33,10 @@ export default function Slideshow({ figure }: { figure: Figure }) {
           </div>
         ))}
         <button type="button" className="slideshow__arrow slideshow__arrow--prev" onClick={() => go(index - 1)} aria-label="Previous screenshot">
-          <span aria-hidden="true">←</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><polyline points="10,3 5,8 10,13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
         <button type="button" className="slideshow__arrow slideshow__arrow--next" onClick={() => go(index + 1)} aria-label="Next screenshot">
-          <span aria-hidden="true">→</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
       </div>
       <div className="slideshow__dots">
