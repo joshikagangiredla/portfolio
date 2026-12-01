@@ -736,6 +736,126 @@ main:focus {
   width: 100%;
 }
 
+/* Screen recordings: rounded like a phone screen */
+.figure__image .video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 31px;
+}
+
+/* Figures with a separate phone version (<!-- figure: phone-split -->) */
+.figure__images--phone {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .figure__images--wide {
+    display: none;
+  }
+
+  .figure__images--phone {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+}
+
+/* Slideshow (FitFuel usability test screenshots) */
+.slideshow__frame {
+  position: relative;
+  width: 100%;
+  max-width: 853px;
+  margin: 0 auto;
+  aspect-ratio: 853 / 480;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #000;
+}
+
+.slideshow__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.slideshow__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slideshow__slide img {
+  object-fit: contain;
+}
+
+.slideshow__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-size: 18px;
+}
+
+.slideshow__arrow--prev {
+  left: 12px;
+}
+
+.slideshow__arrow--next {
+  right: 12px;
+}
+
+.slideshow__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.slideshow__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--color-muted);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.slideshow__dot.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+@media (max-width: 639px) {
+  .slideshow__arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .slideshow__arrow--prev {
+    left: 6px;
+  }
+
+  .slideshow__arrow--next {
+    right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideshow__slide {
+    transition: none;
+  }
+}
+
 .figure figcaption,
 .logo-toggle figcaption {
   font-size: 12px;
@@ -854,24 +974,14 @@ main:focus {
   border-bottom: 1px solid var(--color-border);
 }
 
-/* The track holds the photos twice; sliding it left by half loops the strip
-   seamlessly, and the photos slip out of view behind the sidebar edge. */
+/* The track holds the photos twice; components/PhotoStrip.tsx slides it left and
+   loops it seamlessly, and the photos slip out of view behind the sidebar edge. */
 .about__track {
   display: flex;
   gap: 16px;
   width: max-content;
   padding-right: 16px;
-  animation: photo-strip 110s linear infinite;
-}
-
-.about__photos:hover .about__track {
-  animation-play-state: paused;
-}
-
-@keyframes photo-strip {
-  to {
-    transform: translateX(-50%);
-  }
+  will-change: transform;
 }
 
 /* With reduced motion the strip stays still and scrolls sideways instead. */
@@ -883,10 +993,6 @@ main:focus {
 
   .about__photos::-webkit-scrollbar {
     display: none;
-  }
-
-  .about__track {
-    animation: none;
   }
 
   .about__photo[aria-hidden] {

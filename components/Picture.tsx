@@ -29,6 +29,22 @@ export default function Picture({
       </div>
     );
   }
+  if (image.video) {
+    return (
+      <video
+        className={`video ${className ?? ""}`}
+        src={image.video}
+        poster={image.src}
+        width={image.width}
+        height={image.height}
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-label={image.alt}
+      />
+    );
+  }
   return fill ? (
     <Image src={image.src} alt={image.alt} fill sizes={sizes} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} className={className} />
   ) : (

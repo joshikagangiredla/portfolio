@@ -24,9 +24,12 @@ export type SiteImage = {
   width: number;
   height: number;
   exists: boolean; // false = file not added yet, so a placeholder is shown
+  video?: string; // set when the Markdown points at an .mp4: src is then its poster (.jpg with the same name)
 };
 
-export type Figure = { images: SiteImage[]; caption?: string };
+// phoneImages: shown instead of `images` on phones (set with <!-- figure: phone-split -->:
+// the first image is for tablet and desktop, the rest are shown one by one on phones).
+export type Figure = { images: SiteImage[]; caption?: string; slideshow?: boolean; phoneImages?: SiteImage[] };
 
 export type Row =
   | { kind: "split"; chapterHead: boolean; headHtml?: string; bodyHtml: string }
@@ -67,6 +70,12 @@ export type Project = {
 // ── Images ──────────────────────────────────────────────
 
 export function getImage(src: string | undefined, alt = ""): SiteImage {
+  // A video (.mp4) uses a poster image with the same name (.jpg) for its size and first frame.
+  if (src?.endsWith(".mp4")) {
+    const poster = getImage(src.replace(/\.mp4$/, ".jpg"), alt);
+    const exists = poster.exists && fs.existsSync(path.join(PUBLIC_DIR, src));
+    return { ...poster, exists, video: src };
+  }
   const file = src ? path.join(PUBLIC_DIR, src) : "";
   if (src && fs.existsSync(file)) {
     const { width = 1044, height = 600 } = sizeOf(fs.readFileSync(file));
@@ -155,12 +164,22 @@ function buildRows(markdown: string, chapterLayout: string): Row[] {
     open = null;
   };
 
+  let figureMode = ""; // set by <!-- figure: slideshow --> or <!-- figure: phone-split --> for the next figure
   for (const n of nodes) {
     const layout = marker(n, "layout");
     const widget = marker(n, "widget");
     const figure = asFigure(n);
+    if (figure && figureMode === "slideshow") figure.slideshow = true;
+    if (figure && figureMode === "phone-split" && figure.images.length > 1) {
+      figure.phoneImages = figure.images.slice(1);
+      figure.images = figure.images.slice(0, 1);
+    }
+    if (figure) figureMode = "";
 
-    if (layout) {
+    const figureMarker = marker(n, "figure");
+    if (figureMarker) {
+      figureMode = figureMarker;
+    } else if (layout) {
       if (open && open.head && !open.body.length) {
         open.kind = layout === "stacked" ? "full" : "split"; // layout for this ### beat
       } else {
@@ -198,7 +217,7 @@ function buildRows(markdown: string, chapterLayout: string): Row[] {
 
 function parseChapters(body: string): { chapters: Chapter[]; sourcesHtml?: string } {
   let sourcesHtml: string | undefined;
-  const sourcesMatch = body.match(/\n-{3,}\s*\n+###\s+Sources\s*\n([\s\S]*)$/);
+  const sourcesMatch = body.match(/\n-{3,}\s*\n+###\s+(?:Notes and )?[Ss]ources\s*\n([\s\S]*)$/);
   if (sourcesMatch) {
     sourcesHtml = html(toHast(sourcesMatch[1]).children);
     body = body.slice(0, sourcesMatch.index);
@@ -240,9 +259,11 @@ function readProject(file: string): Project {
   const { data, content } = matter(fs.readFileSync(path.join(PROJECTS_DIR, file), "utf8"));
   const d = data as any;
   const team: string[] = d.team ?? [];
-  const links: ProjectLink[] = Object.entries((d.links ?? {}) as Record<string, string>)
-    .filter(([, url]) => url)
-    .map(([key, url]) => ({ label: linkLabel(key, url), url }));
+  // A link is either a URL, or { url, label } to set the button text.
+  const links: ProjectLink[] = Object.entries((d.links ?? {}) as Record<string, string | { url: string; label?: string }>)
+    .map(([key, v]) => (typeof v === "string" ? { key, url: v, label: "" } : { key, url: v?.url ?? "", label: v?.label ?? "" }))
+    .filter((l) => l.url)
+    .map((l) => ({ label: l.label || linkLabel(l.key, l.url), url: l.url }));
   const { chapters, sourcesHtml } = parseChapters(content);
 
   return {
