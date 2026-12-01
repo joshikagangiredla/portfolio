@@ -736,6 +736,14 @@ main:focus {
   width: 100%;
 }
 
+/* Screen recordings: rounded like a phone screen */
+.figure__image .video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 31px;
+}
+
 .figure figcaption,
 .logo-toggle figcaption {
   font-size: 12px;

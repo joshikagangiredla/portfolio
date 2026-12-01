@@ -24,6 +24,7 @@ export type SiteImage = {
   width: number;
   height: number;
   exists: boolean; // false = file not added yet, so a placeholder is shown
+  video?: string; // set when the Markdown points at an .mp4: src is then its poster (.jpg with the same name)
 };
 
 export type Figure = { images: SiteImage[]; caption?: string };
@@ -67,6 +68,12 @@ export type Project = {
 // ── Images ──────────────────────────────────────────────
 
 export function getImage(src: string | undefined, alt = ""): SiteImage {
+  // A video (.mp4) uses a poster image with the same name (.jpg) for its size and first frame.
+  if (src?.endsWith(".mp4")) {
+    const poster = getImage(src.replace(/\.mp4$/, ".jpg"), alt);
+    const exists = poster.exists && fs.existsSync(path.join(PUBLIC_DIR, src));
+    return { ...poster, exists, video: src };
+  }
   const file = src ? path.join(PUBLIC_DIR, src) : "";
   if (src && fs.existsSync(file)) {
     const { width = 1044, height = 600 } = sizeOf(fs.readFileSync(file));
@@ -240,9 +247,11 @@ function readProject(file: string): Project {
   const { data, content } = matter(fs.readFileSync(path.join(PROJECTS_DIR, file), "utf8"));
   const d = data as any;
   const team: string[] = d.team ?? [];
-  const links: ProjectLink[] = Object.entries((d.links ?? {}) as Record<string, string>)
-    .filter(([, url]) => url)
-    .map(([key, url]) => ({ label: linkLabel(key, url), url }));
+  // A link is either a URL, or { url, label } to set the button text.
+  const links: ProjectLink[] = Object.entries((d.links ?? {}) as Record<string, string | { url: string; label?: string }>)
+    .map(([key, v]) => (typeof v === "string" ? { key, url: v, label: "" } : { key, url: v?.url ?? "", label: v?.label ?? "" }))
+    .filter((l) => l.url)
+    .map((l) => ({ label: l.label || linkLabel(l.key, l.url), url: l.url }));
   const { chapters, sourcesHtml } = parseChapters(content);
 
   return {
