@@ -974,24 +974,14 @@ main:focus {
   border-bottom: 1px solid var(--color-border);
 }
 
-/* The track holds the photos twice; sliding it left by half loops the strip
-   seamlessly, and the photos slip out of view behind the sidebar edge. */
+/* The track holds the photos twice; components/PhotoStrip.tsx slides it left and
+   loops it seamlessly, and the photos slip out of view behind the sidebar edge. */
 .about__track {
   display: flex;
   gap: 16px;
   width: max-content;
   padding-right: 16px;
-  animation: photo-strip 110s linear infinite;
-}
-
-.about__photos:hover .about__track {
-  animation-play-state: paused;
-}
-
-@keyframes photo-strip {
-  to {
-    transform: translateX(-50%);
-  }
+  will-change: transform;
 }
 
 /* With reduced motion the strip stays still and scrolls sideways instead. */
@@ -1003,10 +993,6 @@ main:focus {
 
   .about__photos::-webkit-scrollbar {
     display: none;
-  }
-
-  .about__track {
-    animation: none;
   }
 
   .about__photo[aria-hidden] {

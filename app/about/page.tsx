@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAbout } from "@/lib/content";
 import Picture from "@/components/Picture";
+import PhotoStrip from "@/components/PhotoStrip";
 
 export function generateMetadata(): Metadata {
   const about = getAbout();
@@ -11,8 +12,7 @@ export default function AboutPage() {
   const about = getAbout();
   return (
     <div className="about">
-      <div className="about__photos" role="region" aria-label="Photos of Joshika">
-        <div className="about__track">
+      <PhotoStrip>
           {/* The list repeats once so the strip can loop without a visible jump. */}
           {[0, 1].map((copy) =>
             about.photos.map((photo, i) => (
@@ -27,8 +27,7 @@ export default function AboutPage() {
               </div>
             )),
           )}
-        </div>
-      </div>
+      </PhotoStrip>
       <div className="about__content">
         <div className="about__main">
           <p className="label">{about.label}</p>
