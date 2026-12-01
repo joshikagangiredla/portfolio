@@ -1,9 +1,11 @@
 import type { Figure } from "@/lib/content";
 import Picture from "./Picture";
+import Slideshow from "./Slideshow";
 
 // One or more images with an optional caption. Images show at their own size,
 // up to the full width of the page, so small screenshots aren't blown up.
 export default function FigureBlock({ figure }: { figure: Figure }) {
+  if (figure.slideshow) return <Slideshow figure={figure} />;
   return (
     <figure className="figure">
       <div className="figure__images">

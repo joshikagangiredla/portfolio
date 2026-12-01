@@ -27,7 +27,7 @@ export type SiteImage = {
   video?: string; // set when the Markdown points at an .mp4: src is then its poster (.jpg with the same name)
 };
 
-export type Figure = { images: SiteImage[]; caption?: string };
+export type Figure = { images: SiteImage[]; caption?: string; slideshow?: boolean };
 
 export type Row =
   | { kind: "split"; chapterHead: boolean; headHtml?: string; bodyHtml: string }
@@ -162,12 +162,19 @@ function buildRows(markdown: string, chapterLayout: string): Row[] {
     open = null;
   };
 
+  let slideshowNext = false; // set by <!-- figure: slideshow --> for the next figure
   for (const n of nodes) {
     const layout = marker(n, "layout");
     const widget = marker(n, "widget");
     const figure = asFigure(n);
+    if (figure && slideshowNext) {
+      figure.slideshow = true;
+      slideshowNext = false;
+    }
 
-    if (layout) {
+    if (marker(n, "figure") === "slideshow") {
+      slideshowNext = true;
+    } else if (layout) {
       if (open && open.head && !open.body.length) {
         open.kind = layout === "stacked" ? "full" : "split"; // layout for this ### beat
       } else {

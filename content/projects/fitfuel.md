@@ -27,8 +27,8 @@ cover:
   src: "/images/fitfuel/cover.png"
   alt: "FitFuel app screens on a sky-to-lavender background: a daily check-in, a recommended 15-minute seated session, and a Done screen."
 thumbnail:
-  src: "/images/fitfuel/cover.png"
-  alt: "FitFuel's Today's session screen recommending a shorter, seated workout."
+  src: "/images/fitfuel/card.png"
+  alt: "A hand holding a phone showing FitFuel's Today screen, with a check-in button and the week's planned sessions."
 
 # ── Links ───────────────────────────────────────────────
 links:
@@ -133,7 +133,11 @@ The surprise: nobody used voice. All four typed or tapped, so the wizard was nev
 
 All four also asked for the same thing: "reach me, don't wait to be opened."
 
-![A remote usability testing session over video call, with a participant working through the FitFuel prototype](/images/fitfuel/testing.png "Four Wizard-of-Oz sessions, November 20 and 21")
+<!-- figure: slideshow -->
+![Usability testing session 1: a remote video call with a participant working through the FitFuel prototype](/images/fitfuel/testing-1.png)
+![Usability testing session 2: a participant on the "How's today?" check-in in the Figma prototype, with the moderator and participant on video](/images/fitfuel/testing-2.png)
+![Usability testing session 3: a participant moving through the FitFuel prototype over a video call](/images/fitfuel/testing-3.png)
+![Usability testing session 4: a participant moving through the FitFuel prototype over a video call](/images/fitfuel/testing-4.png "Four Wizard-of-Oz sessions, November 20 and 21")
 
 ### What changed after testing
 - Fixed the three bugs testers hit, and added "Pick any that fit, or skip" above the chips.
