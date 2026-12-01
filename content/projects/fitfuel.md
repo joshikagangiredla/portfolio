@@ -144,7 +144,11 @@ All four also asked for the same thing: "reach me, don't wait to be opened."
 - Dimmed Shorter and Longer at their limits.
 - Designed a reach-out notification that never mentions missed days.
 
-![The updated "How's today?" check-in and Today's session screens, next to two FitFuel notifications: "Check in for today's session" and "Got five minutes today? Your session is ready: 5 or 15 min."](/images/fitfuel/notifications.png "A reach-out that never mentions missed days")
+<!-- figure: phone-split -->
+![The updated "How's today?" check-in and Today's session screens, next to two FitFuel notifications: "Check in for today's session" and "Got five minutes today? Your session is ready: 5 or 15 min."](/images/fitfuel/notifications.png)
+![The updated "How's today?" check-in screen](/images/fitfuel/notif-checkin.png)
+![The updated Today's session screen](/images/fitfuel/notif-session.png)
+![Two FitFuel notifications: "Check in for today's session" and "Got five minutes today? Your session is ready: 5 or 15 min."](/images/fitfuel/notif-messages.png "A reach-out that never mentions missed days")
 
 ## 06 The ending: Honest about what's proven
 

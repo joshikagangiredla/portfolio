@@ -744,6 +744,24 @@ main:focus {
   border-radius: 31px;
 }
 
+/* Figures with a separate phone version (<!-- figure: phone-split -->) */
+.figure__images--phone {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .figure__images--wide {
+    display: none;
+  }
+
+  .figure__images--phone {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+}
+
 /* Slideshow (FitFuel usability test screenshots) */
 .slideshow__frame {
   position: relative;

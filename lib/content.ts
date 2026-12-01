@@ -27,7 +27,9 @@ export type SiteImage = {
   video?: string; // set when the Markdown points at an .mp4: src is then its poster (.jpg with the same name)
 };
 
-export type Figure = { images: SiteImage[]; caption?: string; slideshow?: boolean };
+// phoneImages: shown instead of `images` on phones (set with <!-- figure: phone-split -->:
+// the first image is for tablet and desktop, the rest are shown one by one on phones).
+export type Figure = { images: SiteImage[]; caption?: string; slideshow?: boolean; phoneImages?: SiteImage[] };
 
 export type Row =
   | { kind: "split"; chapterHead: boolean; headHtml?: string; bodyHtml: string }
@@ -162,18 +164,21 @@ function buildRows(markdown: string, chapterLayout: string): Row[] {
     open = null;
   };
 
-  let slideshowNext = false; // set by <!-- figure: slideshow --> for the next figure
+  let figureMode = ""; // set by <!-- figure: slideshow --> or <!-- figure: phone-split --> for the next figure
   for (const n of nodes) {
     const layout = marker(n, "layout");
     const widget = marker(n, "widget");
     const figure = asFigure(n);
-    if (figure && slideshowNext) {
-      figure.slideshow = true;
-      slideshowNext = false;
+    if (figure && figureMode === "slideshow") figure.slideshow = true;
+    if (figure && figureMode === "phone-split" && figure.images.length > 1) {
+      figure.phoneImages = figure.images.slice(1);
+      figure.images = figure.images.slice(0, 1);
     }
+    if (figure) figureMode = "";
 
-    if (marker(n, "figure") === "slideshow") {
-      slideshowNext = true;
+    const figureMarker = marker(n, "figure");
+    if (figureMarker) {
+      figureMode = figureMarker;
     } else if (layout) {
       if (open && open.head && !open.body.length) {
         open.kind = layout === "stacked" ? "full" : "split"; // layout for this ### beat
